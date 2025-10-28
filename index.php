@@ -173,14 +173,15 @@
                 <form id="upload-form" enctype="multipart/form-data">
                     <div class="mb-7">
                         <label class="block text-sm font-medium text-slate-600 mb-3 select-none">Imagen <span class="text-red-500">*</span></label>
-                        <div class="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center hover:border-blue-200 transition-colors cursor-pointer bg-slate-50/30">
+                        <div id="dropZone" class="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center hover:border-blue-200 transition-colors cursor-pointer bg-slate-50/30">
                             <input type="file" id="image-input" name="image" accept="image/*" class="hidden" required>
                             <div id="image-preview" class="hidden mb-4">
                                 <img id="preview-img" class="max-w-full max-h-40 mx-auto rounded-lg shadow" />
                             </div>
                             <box-icon name="image-add" class="fill-slate-400"></box-icon>
-                            <p class="text-slate-400 text-sm mt-2 select-none">Haz clic para seleccionar una imagen</p>
+                            <p class="text-slate-400 text-sm mt-2 select-none">Selecciona, arrastra o pega una imagen</p>
                             <p class="text-xs text-slate-300 mt-1 select-none">JPG, PNG, WEBP, GIF (máx. 5MB)</p>
+                            <p class="text-xs text-slate-300 mt-1 select-none">También puedes usar Ctrl+V para pegar</p>
                         </div>
                     </div>
                     <div class="mb-7">

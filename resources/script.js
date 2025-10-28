@@ -424,6 +424,9 @@ async function toggleLike(imageId, buttonElement) {
                 // Show only images with like
                 const likedImagesData = allImages.filter(img => likedImages.includes(img.id_image));
                 likesContent.innerHTML = likedImagesData.map(image => createImageCard(image)).join('');
+                likesContent.querySelectorAll('[data-aos]').forEach(el => {
+                    el.removeAttribute('data-aos');
+                });
             }
         } else {
             showError('Error al actualizar el like: ' + data.message);
@@ -735,5 +738,63 @@ window.addEventListener('popstate', function(event) {
     const imageId = params.get('id');
     if (imageId) {
         openImageDetail(imageId);
+    }
+});
+
+// Dropzone and paste events
+function ImageModalPreview(file) {
+    if (!file || !file.type.startsWith('image/')) {
+        showError('Por favor selecciona un archivo de imagen válido');
+        return;
+    }
+
+    const url = URL.createObjectURL(file);
+    document.getElementById('preview-img').src = url;
+    document.querySelector('#image-preview').classList.remove('hidden');
+
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(file);
+    document.getElementById('image-input').files = dataTransfer.files;
+}
+
+// Paste in the upload modal
+document.querySelector('body').addEventListener('paste', e => {
+    if (!document.querySelector('#upload-modal').open) return;
+    e.preventDefault();
+    const items = e.clipboardData.items;
+    
+    for (const item of items) {
+        if (item.type.startsWith('image/')) {
+            const blob = item.getAsFile();
+            const file = new File([blob], 'imagen_pegada.png', { type: blob.type });
+            ImageModalPreview(file);
+            showSuccess('Imagen pegada correctamente');
+            break;
+        }
+    }
+});
+
+const dropZone = document.getElementById('dropZone');
+// Drag and drop events
+dropZone.addEventListener('dragover', e => {
+    e.preventDefault();
+});
+
+dropZone.addEventListener('dragenter', e => {
+    e.preventDefault();
+});
+
+dropZone.addEventListener('dragleave', e => {
+    e.preventDefault();
+});
+
+dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    
+    const files = e.dataTransfer.files;
+    if (files && files.length > 0) {
+        const file = files[0];
+        ImageModalPreview(file);
+        showSuccess('Imagen arrastrada correctamente');
     }
 });
